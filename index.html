@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cross-Functional Trial & Pharmacological Dashboard</title>
+    <title>Ultimate Clinical & Pharmacological Dashboard</title>
     <style>
         :root {
             --bg-dark: #0f172a;
@@ -23,39 +23,38 @@
             display: flex; height: 100vh; overflow: hidden;
         }
         
-        /* Sidebar Styling */
+        /* Sidebar Styling - COMPACTED to remove scrolling */
         .sidebar { 
-            width: 340px; background-color: var(--bg-panel); 
-            padding: 25px 20px; border-right: 1px solid var(--border-color); 
+            width: 300px; background-color: var(--bg-panel); 
+            padding: 15px; border-right: 1px solid var(--border-color); 
             display: flex; flex-direction: column; overflow-y: auto;
         }
         .study-brand {
-            margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color);
         }
-        .study-brand h2 { margin: 0; color: var(--accent-blue); font-size: 1.3rem; line-height: 1.4; }
-        .study-brand .org-id { color: var(--accent-amber); font-size: 0.85rem; font-weight: bold; margin-top: 5px; display: block; }
+        .study-brand h2 { margin: 0; color: var(--accent-blue); font-size: 1.1rem; line-height: 1.3; }
+        .study-brand .org-id { color: var(--accent-amber); font-size: 0.8rem; font-weight: bold; margin-top: 5px; display: block; }
         
-        /* Search Box */
-        .search-container { margin-bottom: 25px; }
+        .search-container { margin-bottom: 15px; }
         .search-container input {
-            width: 100%; padding: 12px; margin-bottom: 10px;
+            width: 100%; padding: 8px; margin-bottom: 8px;
             background: #0f172a; border: 1px solid var(--border-color);
-            color: white; border-radius: 6px; box-sizing: border-box;
-            font-size: 0.95rem;
+            color: white; border-radius: 6px; box-sizing: border-box; font-size: 0.9rem;
         }
         .search-container button {
-            width: 100%; padding: 12px; background: var(--accent-blue);
+            width: 100%; padding: 8px; background: var(--accent-blue);
             color: white; border: none; border-radius: 6px; cursor: pointer;
-            font-weight: bold; transition: 0.2s; font-size: 0.95rem;
+            font-weight: bold; transition: 0.2s; font-size: 0.9rem;
         }
         .search-container button:hover { background: #0284c7; }
         
-        /* Navigation Tabs */
+        .section-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: bold; margin: 5px 0; display: block; }
+        
         .nav-btn { 
-            display: flex; align-items: center; width: 100%; padding: 12px 16px; margin-bottom: 8px; 
+            display: flex; align-items: center; width: 100%; padding: 8px 12px; margin-bottom: 4px; 
             background-color: transparent; color: #cbd5e1; 
-            border: 1px solid transparent; border-radius: 8px; 
-            cursor: pointer; font-size: 0.95rem; text-align: left; 
+            border: 1px solid transparent; border-radius: 6px; 
+            cursor: pointer; font-size: 0.9rem; text-align: left; 
             transition: all 0.2s ease; border-left: 4px solid transparent;
         }
         .nav-btn:hover { background-color: rgba(255,255,255,0.05); }
@@ -63,11 +62,11 @@
             background-color: rgba(14, 165, 233, 0.1); color: white; font-weight: 600;
             border-left: 4px solid var(--accent-blue);
         }
-        .nav-icon { margin-right: 12px; font-size: 1.2rem; }
+        .nav-icon { margin-right: 10px; font-size: 1.1rem; }
 
         /* Main Content */
         .main-content { 
-            flex: 1; padding: 30px 50px; overflow-y: auto;
+            flex: 1; padding: 30px 40px; overflow-y: auto;
             background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
         }
         .section-card { display: none; animation: fadeIn 0.3s ease-out; max-width: 1200px; margin: 0 auto; }
@@ -75,61 +74,66 @@
         
         /* Dynamic Header */
         .status-banner {
-            display: inline-block; padding: 6px 12px; border-radius: 20px;
-            font-size: 0.85rem; font-weight: bold; text-transform: uppercase; margin-bottom: 15px;
+            display: inline-block; padding: 4px 10px; border-radius: 20px;
+            font-size: 0.8rem; font-weight: bold; text-transform: uppercase; margin-bottom: 10px;
         }
         .status-recruiting { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); }
         .status-active { background: rgba(14, 165, 233, 0.2); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
         .status-completed { background: rgba(139, 92, 246, 0.2); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
         .status-other { background: rgba(245, 158, 11, 0.2); color: var(--accent-amber); border: 1px solid var(--accent-amber); }
 
-        h1 { margin: 0 0 10px 0; font-size: 2rem; color: white; line-height: 1.3; }
-        .meta-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-        .meta-tag { background: #334155; padding: 5px 12px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; }
+        h1 { margin: 0 0 10px 0; font-size: 1.8rem; color: white; line-height: 1.3; }
+        .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+        .meta-tag { background: #334155; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
         
-        h2 { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; color: #f1f5f9; margin-top: 30px;}
+        h2 { border-bottom: 1px solid var(--border-color); padding-bottom: 8px; color: #f1f5f9; margin-top: 25px;}
         
         /* Grids and Cards */
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 15px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
         
         .data-card {
-            background-color: var(--bg-panel); padding: 25px;
-            border-radius: 12px; border: 1px solid var(--border-color);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 20px;
+            background-color: var(--bg-panel); padding: 20px;
+            border-radius: 10px; border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2); margin-bottom: 15px;
         }
-        .data-card h3 { margin-top: 0; color: var(--accent-blue); font-size: 1.2rem; margin-bottom: 10px; }
+        .data-card h3 { margin-top: 0; color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 10px; }
         
         /* Key-Value Rows */
-        .kv-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+        .kv-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
         .kv-row:last-child { border-bottom: none; }
-        .kv-label { color: var(--text-muted); font-size: 0.95rem; }
-        .kv-value { color: white; font-weight: 500; font-size: 0.95rem; text-align: right; max-width: 60%; }
+        .kv-label { color: var(--text-muted); font-size: 0.9rem; }
+        .kv-value { color: white; font-weight: 500; font-size: 0.9rem; text-align: right; max-width: 65%; }
 
-        p, pre { color: #cbd5e1; line-height: 1.6; font-family: inherit; white-space: pre-wrap; font-size: 0.95rem;}
+        p, pre { color: #cbd5e1; line-height: 1.5; font-family: inherit; white-space: pre-wrap; font-size: 0.95rem;}
         
         .safety-alert { border-left: 4px solid var(--accent-red); background: rgba(239, 68, 68, 0.05); }
         .safety-alert h3 { color: var(--accent-red); }
 
         /* Literature Styling */
-        .lit-paper { padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+        .lit-paper { padding: 10px 0; border-bottom: 1px solid var(--border-color); }
         .lit-paper:last-child { border-bottom: none; }
-        .lit-title { color: var(--accent-purple); font-weight: bold; font-size: 1.05rem; margin-bottom: 5px; display: block; text-decoration: none; }
+        .lit-title { color: var(--accent-purple); font-weight: bold; font-size: 1rem; margin-bottom: 4px; display: block; text-decoration: none; }
         .lit-title:hover { text-decoration: underline; }
-        .lit-authors { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; }
-        .lit-journal { color: var(--accent-green); font-size: 0.85rem; font-weight: bold; }
+        .lit-authors { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 4px; }
+        .lit-journal { color: var(--accent-green); font-size: 0.8rem; font-weight: bold; }
 
         .db-link-btn {
-            display: inline-block; padding: 6px 12px; margin-right: 8px; margin-top: 10px;
+            display: inline-block; padding: 5px 10px; margin-right: 6px; margin-top: 8px;
             background: rgba(14, 165, 233, 0.15); color: var(--accent-blue); border: 1px solid var(--accent-blue);
-            border-radius: 6px; font-size: 0.8rem; font-weight: bold; text-decoration: none; transition: 0.2s;
+            border-radius: 4px; font-size: 0.8rem; font-weight: bold; text-decoration: none; transition: 0.2s;
         }
         .db-link-btn:hover { background: var(--accent-blue); color: white; }
 
+        /* Location Styling */
+        .location-item { border-left: 3px solid var(--accent-amber); padding-left: 10px; margin-bottom: 15px; }
+        .location-item h4 { margin: 0 0 5px 0; color: #f8fafc; font-size: 1rem; }
+        .location-item p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+
         #error-message {
             display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--accent-red);
-            color: var(--accent-red); padding: 15px; border-radius: 8px; margin-bottom: 20px;
-            font-weight: bold;
+            color: var(--accent-red); padding: 12px; border-radius: 8px; margin-bottom: 15px;
+            font-weight: bold; font-size: 0.9rem;
         }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -146,44 +150,30 @@
 
         <div class="search-container">
             <input type="text" id="nctInput" value="D822GC00001" placeholder="NCT ID or Protocol Code...">
-            <button id="fetchBtn" onclick="fetchData()">Load Multi-API Data</button>
+            <button id="fetchBtn" onclick="fetchData()">Load Trial Data</button>
         </div>
         
-        <label style="font-size: 0.8rem; color: #64748b; text-transform: uppercase; font-weight: bold; margin-bottom: 10px; display: block;">Trial Data Views</label>
+        <span class="section-label">Trial Data Views</span>
+        <button class="nav-btn active" onclick="switchTab('medical', event)"><span class="nav-icon">🩺</span> Overview & Endpoints</button>
+        <button class="nav-btn" onclick="switchTab('interventions', event)"><span class="nav-icon">💊</span> Arms & Interventions</button>
+        <button class="nav-btn" onclick="switchTab('safety', event)"><span class="nav-icon">🛡️</span> Pharmacovigilance</button>
+        <button class="nav-btn" onclick="switchTab('cdm', event)"><span class="nav-icon">📊</span> Operations & Data</button>
+        <button class="nav-btn" onclick="switchTab('eligibility', event)"><span class="nav-icon">👥</span> Patient Eligibility</button>
         
-        <button class="nav-btn active" onclick="switchTab('medical', event)">
-            <span class="nav-icon">🩺</span> Medical & Clinical
-        </button>
-        <button class="nav-btn" onclick="switchTab('interventions', event)">
-            <span class="nav-icon">💊</span> Arms & Interventions
-        </button>
-        <button class="nav-btn" onclick="switchTab('safety', event)">
-            <span class="nav-icon">🛡️</span> Pharmacovigilance
-        </button>
-        <button class="nav-btn" onclick="switchTab('cdm', event)">
-            <span class="nav-icon">📊</span> Data Management
-        </button>
-        <button class="nav-btn" onclick="switchTab('eligibility', event)">
-            <span class="nav-icon">👥</span> Patient Eligibility
-        </button>
-        
-        <label style="font-size: 0.8rem; color: #64748b; text-transform: uppercase; font-weight: bold; margin: 15px 0 10px 0; display: block;">Pharmacology & Literature</label>
-        
-        <button class="nav-btn" onclick="switchTab('drugmoa', event)" style="border-color: var(--accent-green);">
-            <span class="nav-icon">🔬</span> Drug MoA & Science
-        </button>
-        <button class="nav-btn" onclick="switchTab('literature', event)" style="border-color: var(--accent-purple);">
-            <span class="nav-icon">📚</span> Scientific Literature
-        </button>
+        <!-- NEW TAB FOR TRIAL LOCATIONS -->
+        <button class="nav-btn" onclick="switchTab('locations', event)" style="border-color: var(--accent-amber);"><span class="nav-icon">🌍</span> Sites & Contacts</button>
+
+        <span class="section-label" style="margin-top: 10px;">Science & Literature</span>
+        <button class="nav-btn" onclick="switchTab('drugmoa', event)" style="border-color: var(--accent-green);"><span class="nav-icon">🔬</span> Drug MoA</button>
+        <button class="nav-btn" onclick="switchTab('literature', event)" style="border-color: var(--accent-purple);"><span class="nav-icon">📚</span> Published Literature</button>
     </div>
 
     <!-- Main Content Area -->
     <div class="main-content">
-        
         <div id="error-message"></div>
         <div id="dynamic-header">
-            <h1>Welcome to the Clinical Dashboard</h1>
-            <p>Enter an NCT Number or an internal Protocol ID to fetch live registry data, mechanism of action research, and published scientific literature.</p>
+            <h1>Welcome to the Ultimate Clinical Dashboard</h1>
+            <p>Enter an NCT Number or Protocol ID in the sidebar to fetch live data.</p>
         </div>
 
         <!-- 1. Medical View -->
@@ -230,7 +220,7 @@
                     <div class="kv-row"><span class="kv-label">Last Updated</span><span class="kv-value" id="cdm-updated">...</span></div>
                 </div>
                 <div class="data-card">
-                    <h3>Design & Masking Metrics</h3>
+                    <h3>Design Metrics</h3>
                     <div class="kv-row"><span class="kv-label">Allocation</span><span class="kv-value" id="cdm-allocation">...</span></div>
                     <div class="kv-row"><span class="kv-label">Intervention Model</span><span class="kv-value" id="cdm-model">...</span></div>
                     <div class="kv-row"><span class="kv-label">Masking</span><span class="kv-value" id="cdm-masking">...</span></div>
@@ -253,43 +243,37 @@
             </div>
         </div>
 
-        <!-- 6. DRUG MOA & SCIENCE TAB (NEW!) -->
+        <!-- 6. NEW: Locations & Contacts -->
+        <div id="locations" class="section-card">
+            <h2>Study Sites & Central Contacts</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Geographic footprint and organizational contacts for this trial.</p>
+            <div class="grid-2">
+                <div class="data-card">
+                    <h3>Central Contacts</h3>
+                    <div id="api-central-contacts"><p>Waiting for search...</p></div>
+                </div>
+                <div class="data-card">
+                    <h3>Active Facilities & Locations</h3>
+                    <div id="api-facilities" style="max-height: 400px; overflow-y: auto;"><p>Waiting for search...</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. DRUG MOA & SCIENCE TAB -->
         <div id="drugmoa" class="section-card">
             <h2>Drug Deep Dive & Mechanism of Action (MoA)</h2>
-            <p style="color: var(--text-muted); margin-bottom: 25px;">Detailed scientific analysis and recent publications covering the mechanism of action for each agent in this study.</p>
-            
             <div id="moa-drugs-container">
                 <div class="data-card"><p>Waiting for search...</p></div>
             </div>
         </div>
         
-        <!-- 7. Scientific Literature View -->
+        <!-- 8. Scientific Literature View -->
         <div id="literature" class="section-card">
             <h2>Published Trial Literature & Preprints</h2>
-            <p style="color: var(--text-muted); margin-bottom: 20px;">Live fetch from <strong>Europe PMC / PubMed</strong> querying the searched protocol ID.</p>
             <div class="data-card" id="api-literature">
                 <p>Waiting for search...</p>
             </div>
-            
-            <h2 style="margin-top: 40px;">Reliable Clinical Guidelines</h2>
-            <div class="grid-2">
-                <div class="data-card">
-                    <h3>Treatment Guidelines</h3>
-                    <ul>
-                        <li><a href="https://www.nccn.org/professionals/physician_gls/default.aspx" target="_blank" style="color: var(--accent-blue)">NCCN Clinical Practice Guidelines in Oncology</a></li>
-                        <li><a href="https://www.asco.org/practice-patients/guidelines" target="_blank" style="color: var(--accent-blue)">ASCO Guidelines</a></li>
-                    </ul>
-                </div>
-                <div class="data-card">
-                    <h3>Drug Labels & Interactions</h3>
-                    <ul>
-                        <li><a href="https://dailymed.nlm.nih.gov/dailymed/" target="_blank" style="color: var(--accent-blue)">DailyMed (FDA Package Inserts)</a></li>
-                        <li><a href="https://www.ebi.ac.uk/chembl/" target="_blank" style="color: var(--accent-blue)">ChEMBL Database (Drug targets)</a></li>
-                    </ul>
-                </div>
-            </div>
         </div>
-
     </div>
 
     <script>
@@ -316,13 +300,10 @@
             errorBox.style.display = 'none';
 
             try {
-                // ==========================================
                 // 1. FETCH CLINICAL TRIALS REGISTRY DATA
-                // ==========================================
                 const ctUrl = `https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(searchTerm)}`;
                 const ctResponse = await fetch(ctUrl);
-                
-                if(!ctResponse.ok) throw new Error(`ClinicalTrials API Failed (Status: ${ctResponse.status}).`);
+                if(!ctResponse.ok) throw new Error(`ClinicalTrials API Failed.`);
                 
                 const ctData = await ctResponse.json();
                 if (!ctData.studies || ctData.studies.length === 0) throw new Error(`No study found for "${searchTerm}".`);
@@ -331,17 +312,8 @@
                 const ident = study.identificationModule || {};
                 const nctId = ident.nctId || searchTerm;
 
-                // Populate CT.gov Core Data
                 populateTrialData(study);
-
-                // ==========================================
-                // 2. FETCH DRUG MOA & SPECIFIC SCIENCE
-                // ==========================================
                 fetchDrugMoAData(study);
-
-                // ==========================================
-                // 3. FETCH TRIAL SCIENTIFIC LITERATURE
-                // ==========================================
                 fetchTrialLiterature(nctId);
 
             } catch (error) {
@@ -349,7 +321,7 @@
                 errorBox.innerText = `Error: ${error.message}`;
                 errorBox.style.display = 'block';
             } finally {
-                btn.innerText = "Load Multi-API Data";
+                btn.innerText = "Load Trial Data";
             }
         }
 
@@ -365,11 +337,9 @@
             const overallStatus = status.overallStatus || "Unknown";
             const phases = design.phases ? design.phases.join(', ') : "Phase N/A";
 
-            // Sidebar Branding
             document.getElementById('sb-title').innerText = shortTitle;
             document.getElementById('sb-org').innerText = `${nctId} | ${orgId}`;
 
-            // Dynamic Header
             let statusClass = "status-other";
             if(overallStatus.toLowerCase().includes('recruiting')) statusClass = "status-recruiting";
             else if(overallStatus.toLowerCase().includes('active')) statusClass = "status-active";
@@ -377,7 +347,7 @@
 
             document.getElementById('dynamic-header').innerHTML = `
                 <div class="${statusClass} status-banner">${overallStatus}</div>
-                <h1 style="font-size: 1.8rem; margin-bottom: 15px;">${ident.officialTitle || ident.briefTitle || 'Untitled Study'}</h1>
+                <h1 style="font-size: 1.6rem; margin-bottom: 10px;">${ident.officialTitle || ident.briefTitle || 'Untitled Study'}</h1>
                 <div class="meta-tags">
                     <div class="meta-tag">Phase: ${phases}</div>
                     <div class="meta-tag">Study Type: ${design.studyType || 'N/A'}</div>
@@ -385,7 +355,7 @@
                 </div>
             `;
 
-            // 1. MEDICAL TAB
+            // MEDICAL TAB
             document.getElementById('api-summary').innerText = desc.briefSummary || "No clinical summary provided.";
             const conditions = study.conditionsModule?.conditions || [];
             document.getElementById('api-conditions').innerHTML = conditions.map(c => `<div class="meta-tag" style="background: rgba(14, 165, 233, 0.2); color: var(--accent-blue);">${c}</div>`).join('');
@@ -394,34 +364,32 @@
                 pOutcomes.map(o => `<p><strong>${o.measure || 'Endpoint'}</strong><br><span style="font-size:0.85rem; color:var(--text-muted)">Timeframe: ${o.timeFrame || 'N/A'}</span></p>`).join('') 
                 : "<p>No primary endpoints defined.</p>";
 
-            // 2. INTERVENTIONS TAB
+            // INTERVENTIONS TAB
             const arms = study.armsInterventionsModule?.armGroups || [];
             const interventions = study.armsInterventionsModule?.interventions || [];
             let armsHtml = '';
-            
             if (arms.length > 0) {
                 arms.forEach(arm => {
                     const linkedInterventions = interventions.filter(i => (i.armGroupLabels || []).includes(arm.label));
-                    const drugList = linkedInterventions.map(i => `<li style="margin-bottom: 8px;"><strong>${i.name}</strong> (${i.type}): ${i.description || ''}</li>`).join('');
-                    
+                    const drugList = linkedInterventions.map(i => `<li style="margin-bottom: 5px;"><strong>${i.name}</strong> (${i.type})</li>`).join('');
                     armsHtml += `
                     <div class="data-card">
                         <h3 style="color: var(--accent-purple)">Arm: ${arm.label}</h3>
                         <p style="margin-bottom: 5px;"><strong>Type:</strong> ${arm.type || 'N/A'}</p>
-                        <p>${arm.description || 'No description'}</p>
-                        ${drugList ? `<hr style="border-color: var(--border-color); margin: 15px 0;"><ul style="padding-left: 20px; font-size:0.9rem; color:#cbd5e1;">${drugList}</ul>` : ''}
+                        <p style="font-size: 0.9rem">${arm.description || 'No description'}</p>
+                        ${drugList ? `<hr style="border-color: var(--border-color); margin: 10px 0;"><ul style="padding-left: 20px; font-size:0.85rem; color:#cbd5e1;">${drugList}</ul>` : ''}
                     </div>`;
                 });
             } else if (interventions.length > 0) {
                 interventions.forEach(inv => {
-                    armsHtml += `<div class="data-card"><h3>${inv.name || 'Unnamed'} (${inv.type || 'N/A'})</h3><p>${inv.description || 'No details.'}</p></div>`;
+                    armsHtml += `<div class="data-card"><h3>${inv.name || 'Unnamed'} (${inv.type || 'N/A'})</h3><p style="font-size: 0.9rem">${inv.description || 'No details.'}</p></div>`;
                 });
             } else {
                 armsHtml = "<div class='data-card'><p>No arms or interventions specified.</p></div>";
             }
             document.getElementById('api-arms-container').innerHTML = armsHtml;
 
-            // 3. SAFETY TAB
+            // SAFETY TAB
             const sOutcomes = study.outcomesModule?.secondaryOutcomes || [];
             const safetyEndpoints = [...pOutcomes, ...sOutcomes].filter(o => {
                 const measureStr = o.measure ? o.measure.toLowerCase() : "";
@@ -433,15 +401,15 @@
                 document.getElementById('api-safety-outcomes').innerHTML = safetyEndpoints.map(o => `
                     <div class="data-card safety-alert">
                         <h3>${o.measure || 'Safety Endpoint'}</h3>
-                        <p>${o.description || 'No detailed description.'}</p>
-                        <span style="font-size:0.85rem; color:var(--text-muted)">Timeframe: ${o.timeFrame || 'N/A'}</span>
+                        <p style="font-size: 0.9rem">${o.description || 'No detailed description.'}</p>
+                        <span style="font-size:0.8rem; color:var(--text-muted)">Timeframe: ${o.timeFrame || 'N/A'}</span>
                     </div>
                 `).join('');
             } else {
-                document.getElementById('api-safety-outcomes').innerHTML = `<div class="data-card"><p>No explicit safety endpoints listed in registry.</p></div>`;
+                document.getElementById('api-safety-outcomes').innerHTML = `<div class="data-card"><p>No explicit safety endpoints listed.</p></div>`;
             }
 
-            // 4. CDM TAB
+            // CDM TAB
             document.getElementById('cdm-start').innerText = formatDate(status.startDate);
             document.getElementById('cdm-primary-comp').innerText = formatDate(status.primaryCompletionDate);
             document.getElementById('cdm-study-comp').innerText = formatDate(status.completionDate);
@@ -452,124 +420,110 @@
             document.getElementById('cdm-masking').innerText = design.designInfo?.maskingInfo?.masking || "N/A";
             document.getElementById('cdm-enrollment').innerText = design.enrollmentInfo?.count || "N/A";
 
-            // 5. ELIGIBILITY TAB
+            // ELIGIBILITY TAB
             const elig = study.eligibilityModule || {};
             document.getElementById('el-sex').innerText = elig.sex || "N/A";
             document.getElementById('el-min').innerText = elig.minimumAge || "N/A";
             document.getElementById('el-max').innerText = elig.maximumAge || "N/A";
             document.getElementById('api-criteria').innerText = elig.eligibilityCriteria || "Criteria not provided.";
+
+            // LOCATIONS & CONTACTS TAB (NEW)
+            const contactsModule = study.contactsLocationsModule || {};
+            const centralContacts = contactsModule.centralContacts || [];
+            const locations = contactsModule.locations || [];
+
+            let contactsHtml = '';
+            if(centralContacts.length > 0) {
+                centralContacts.forEach(c => {
+                    contactsHtml += `<div style="margin-bottom: 10px;">
+                        <strong>${c.name || 'Unnamed Contact'}</strong><br>
+                        <span style="font-size: 0.85rem; color: var(--text-muted)">Role: ${c.role || 'N/A'} | Phone: ${c.phone || 'N/A'} | Email: ${c.email || 'N/A'}</span>
+                    </div>`;
+                });
+            } else {
+                contactsHtml = "<p>No central contacts listed.</p>";
+            }
+            document.getElementById('api-central-contacts').innerHTML = contactsHtml;
+
+            let locHtml = '';
+            if(locations.length > 0) {
+                locations.forEach(l => {
+                    locHtml += `<div class="location-item">
+                        <h4>${l.facility || 'Unknown Facility'}</h4>
+                        <p>${l.city || ''}${l.state ? ', ' + l.state : ''}, ${l.country || ''} - <strong>${l.status || 'Status Unknown'}</strong></p>
+                    </div>`;
+                });
+            } else {
+                locHtml = "<p>No locations explicitly listed in registry.</p>";
+            }
+            document.getElementById('api-facilities').innerHTML = locHtml;
         }
 
-        // --- NEW FUNCTION: DYNAMIC DRUG MOA & SCIENCE FETCH ---
         async function fetchDrugMoAData(study) {
             const container = document.getElementById('moa-drugs-container');
             const interventions = study.armsInterventionsModule?.interventions || [];
             
             if(interventions.length === 0) {
-                container.innerHTML = `<div class="data-card"><p>No specific drugs or interventions listed for this trial.</p></div>`;
-                return;
+                container.innerHTML = `<div class="data-card"><p>No specific drugs listed.</p></div>`; return;
             }
-
-            // Clean & extract unique drug names
             const uniqueDrugs = [...new Set(interventions.map(i => i.name.trim()))];
-            container.innerHTML = `<p style="color: var(--accent-amber)">Fetching scientific MoA literature for ${uniqueDrugs.length} drug(s)...</p>`;
+            container.innerHTML = `<p style="color: var(--accent-amber)">Fetching scientific MoA literature...</p>`;
 
             let cardsHtml = '';
-            
             for(const drug of uniqueDrugs) {
                 const pubchemUrl = `https://pubchem.ncbi.nlm.nih.gov/#query=${encodeURIComponent(drug)}`;
                 const drugbankUrl = `https://go.drugbank.com/unscoped_search?q=${encodeURIComponent(drug)}`;
-                const pubmedMoaUrl = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(drug + ' mechanism of action')}`;
-
                 cardsHtml += `
                 <div class="data-card">
-                    <h3 style="color: var(--accent-green); display: flex; justify-content: space-between; align-items: center;">
-                        ${drug}
-                        <span style="font-size: 0.75rem; background: rgba(16,185,129,0.2); color: var(--accent-green); padding: 4px 8px; border-radius: 4px;">Investigational Agent</span>
-                    </h3>
-                    
-                    <p style="margin-top: 10px;"><strong>Chemical & Pharmacology Deep-Dive Resources:</strong></p>
-                    <div style="margin-bottom: 15px;">
-                        <a href="${pubchemUrl}" target="_blank" class="db-link-btn">PubChem Compound</a>
-                        <a href="${drugbankUrl}" target="_blank" class="db-link-btn">DrugBank BioTarget</a>
-                        <a href="${pubmedMoaUrl}" target="_blank" class="db-link-btn">PubMed MoA Search</a>
-                    </div>
-
-                    <h4 style="color: var(--accent-blue); margin-top: 15px; margin-bottom: 8px;">Recent Mechanism of Action Studies:</h4>
-                    <div id="moa-lit-${encodeURIComponent(drug).replace(/%/g, '')}">
-                        <p style="font-size: 0.85rem; color: var(--text-muted)">Querying Europe PMC API for ${drug} MoA papers...</p>
-                    </div>
+                    <h3 style="color: var(--accent-green)">${drug}</h3>
+                    <a href="${pubchemUrl}" target="_blank" class="db-link-btn">PubChem</a>
+                    <a href="${drugbankUrl}" target="_blank" class="db-link-btn">DrugBank</a>
+                    <h4 style="color: var(--accent-blue); margin-top: 15px; margin-bottom: 8px;">Recent MoA Studies:</h4>
+                    <div id="moa-lit-${encodeURIComponent(drug).replace(/%/g, '')}">Loading...</div>
                 </div>`;
             }
-
             container.innerHTML = cardsHtml;
 
-            // Fetch papers for each drug asynchronously
             for(const drug of uniqueDrugs) {
-                const targetDivId = `moa-lit-${encodeURIComponent(drug).replace(/%/g, '')}`;
+                const targetDiv = document.getElementById(`moa-lit-${encodeURIComponent(drug).replace(/%/g, '')}`);
                 try {
-                    const query = `${drug} AND ("mechanism of action" OR "pharmacology" OR "pathway")`;
-                    const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&resultType=lite&pageSize=3`);
+                    const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(drug + ' AND "mechanism of action"')}&format=json&resultType=lite&pageSize=3`);
                     if(res.ok) {
                         const data = await res.json();
                         const papers = data.resultList?.result || [];
-                        const targetDiv = document.getElementById(targetDivId);
-                        
                         if(papers.length > 0) {
-                            let litHtml = '';
-                            papers.forEach(p => {
-                                const url = p.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` : `https://europepmc.org/article/${p.source}/${p.id}`;
-                                litHtml += `
+                            targetDiv.innerHTML = papers.map(p => `
                                 <div class="lit-paper">
-                                    <a href="${url}" target="_blank" class="lit-title" style="font-size: 0.95rem;">${p.title}</a>
-                                    <div class="lit-authors">${p.authorString || 'Authors N/A'}</div>
-                                    <div class="lit-journal">${p.journalTitle || 'Journal N/A'} (${p.pubYear || ''})</div>
-                                </div>`;
-                            });
-                            targetDiv.innerHTML = litHtml;
+                                    <a href="${p.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` : '#'}" target="_blank" class="lit-title" style="font-size: 0.9rem;">${p.title}</a>
+                                    <div class="lit-journal">${p.journalTitle || 'Journal'} (${p.pubYear || ''})</div>
+                                </div>`).join('');
                         } else {
-                            targetDiv.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted)">No specific MoA literature papers indexed for "${drug}".</p>`;
+                            targetDiv.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted)">No MoA papers found.</p>`;
                         }
                     }
-                } catch(e) {
-                    console.error("MoA Fetch error for " + drug, e);
-                }
+                } catch(e) { targetDiv.innerHTML = "Error loading literature."; }
             }
         }
 
         async function fetchTrialLiterature(nctId) {
-            document.getElementById('api-literature').innerHTML = `<p style="color: var(--accent-amber)">Searching Europe PMC / PubMed for ${nctId}...</p>`;
-            
-            const litUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(nctId)}&format=json&resultType=lite`;
-            const litResponse = await fetch(litUrl);
-            
-            if(litResponse.ok) {
-                const litData = await litResponse.json();
-                const results = litData.resultList?.result || [];
-                
-                if(results.length > 0) {
-                    let html = '';
-                    results.forEach(paper => {
-                        const title = paper.title || "Untitled Article";
-                        const authors = paper.authorString || "Unknown Authors";
-                        const journal = paper.journalTitle || paper.bookOrReportDetails?.publisher || "Unknown Source";
-                        const year = paper.pubYear || "";
-                        const url = paper.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/` : `https://europepmc.org/article/${paper.source}/${paper.id}`;
-                        
-                        html += `
-                        <div class="lit-paper">
-                            <a href="${url}" target="_blank" class="lit-title">${title}</a>
-                            <div class="lit-authors">${authors}</div>
-                            <div class="lit-journal">${journal} ${year ? `(${year})` : ''} - <i>${paper.pubType || 'Article'}</i></div>
-                        </div>`;
-                    });
-                    document.getElementById('api-literature').innerHTML = html;
-                } else {
-                    document.getElementById('api-literature').innerHTML = `<p>No published literature or preprints found linked directly to <strong>${nctId}</strong> yet.</p>`;
+            document.getElementById('api-literature').innerHTML = `<p style="color: var(--accent-amber)">Searching Europe PMC...</p>`;
+            try {
+                const litResponse = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(nctId)}&format=json&resultType=lite`);
+                if(litResponse.ok) {
+                    const litData = await litResponse.json();
+                    const results = litData.resultList?.result || [];
+                    if(results.length > 0) {
+                        document.getElementById('api-literature').innerHTML = results.map(p => `
+                            <div class="lit-paper">
+                                <a href="${p.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` : '#'}" target="_blank" class="lit-title">${p.title}</a>
+                                <div class="lit-authors">${p.authorString || 'Authors N/A'}</div>
+                                <div class="lit-journal">${p.journalTitle || 'Unknown Source'} ${p.pubYear ? `(${p.pubYear})` : ''}</div>
+                            </div>`).join('');
+                    } else {
+                        document.getElementById('api-literature').innerHTML = `<p>No published literature found for <strong>${nctId}</strong> yet.</p>`;
+                    }
                 }
-            } else {
-                document.getElementById('api-literature').innerHTML = `<p style="color: var(--accent-red)">Failed to connect to Europe PMC literature database.</p>`;
-            }
+            } catch(e) { document.getElementById('api-literature').innerHTML = "Failed to load literature."; }
         }
 
         window.onload = fetchData;
